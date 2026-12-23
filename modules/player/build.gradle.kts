@@ -5,7 +5,7 @@ plugins {
 }
 android {
     namespace = "com.example"
-    compileSdk = 37
+    compileSdk = 36
     defaultConfig { minSdk = 24; targetSdk = 36 }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {
