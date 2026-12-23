@@ -6,7 +6,11 @@ plugins {
 android {
     namespace = "com.example"
     compileSdk = 36
-    defaultConfig { minSdk = 24 }
+    defaultConfig {
+        minSdk = 24
+        val lastfmKey = System.getenv("LASTFM_API_KEY")?.takeIf { it.isNotBlank() } ?: ""
+        buildConfigField("String", "LASTFM_API_KEY", "\"$lastfmKey\"")
+    }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
