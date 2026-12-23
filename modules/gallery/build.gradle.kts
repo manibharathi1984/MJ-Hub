@@ -4,7 +4,7 @@ plugins {
 }
 android {
     namespace = "com.mj.gallery"
-    compileSdk = 37
+    compileSdk = 36
     defaultConfig { minSdk = 26 }
     buildFeatures { compose = true }
     compileOptions {
