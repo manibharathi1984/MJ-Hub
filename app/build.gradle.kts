@@ -4,7 +4,7 @@ plugins {
 }
 android {
     namespace = "com.mj.hub"
-    compileSdk = 37
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.mj.hub"
         minSdk = 24
