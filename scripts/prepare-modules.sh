@@ -7,7 +7,16 @@ trap 'rm -rf "$WORK"' EXIT
 
 # Once imported, the app sources live in this repository and builds need no source-repo token.
 if [[ -d "$ROOT/modules/player/src/main" && -d "$ROOT/modules/files/src/main" && -d "$ROOT/modules/gallery/src/main" && -x "$ROOT/gradlew" ]]; then
-  echo "MJ app modules are already vendored in MJ-Hub; no external source checkout needed."
+  echo "MJ app modules are already vendored in MJ-Hub; normalizing Android manifest namespaces."
+  python3 - "$ROOT" <<'PY'
+import pathlib, sys, xml.etree.ElementTree as ET
+root = pathlib.Path(sys.argv[1])
+ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+for module in ("player", "files", "gallery"):
+    manifest = root / "modules" / module / "src/main/AndroidManifest.xml"
+    tree = ET.parse(manifest)
+    tree.write(manifest, encoding="utf-8", xml_declaration=True)
+PY
   exit 0
 fi
 
