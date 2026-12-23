@@ -50,12 +50,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.MJSharedLookTheme
+import com.example.ui.theme.MJSharedLookSurface
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MJSharedLookTheme {
+            MJSharedLookTheme(surface = MJSharedLookSurface.HOME) {
                 HubHome(
                     openFeature = ::openFeature,
                     openLookSettings = ::openLookSettings
