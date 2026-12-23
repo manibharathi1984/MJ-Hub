@@ -88,7 +88,7 @@ fun Gallery() {
             (query == null || it.name.contains(query!!, true) || it.album.contains(query!!, true))
     }
     val accent = MaterialTheme.colorScheme.primary
-    val bg = listOf(MaterialTheme.colorScheme.background, Color(0xFFF5F6FA), Color(0xFFF5F6FA))
+    val bg = listOf(MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.background)
     val glass = MaterialTheme.colorScheme.surface
     val edge = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     fun go(t: Int) { tab = t; album = null; nav = if (t == 1) 1 else 0 }
@@ -100,9 +100,10 @@ fun Gallery() {
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(bg)).statusBarsPadding().animateContentSize()) {
         Row(Modifier.fillMaxWidth().padding(end = 6.dp), horizontalArrangement = Arrangement.End) {
             IconButton({ device = loadPhotos(c) }) { Icon(Icons.Filled.Refresh, "Refresh", tint = MaterialTheme.colorScheme.onSurface) }
-            IconButton({ query = if (query == null) "" else null }) { Icon(Icons.Filled.Search, "Search", tint = Color(0xFF171827)) }
+            IconButton({ query = if (query == null) "" else null }) { Icon(Icons.Filled.Search, "Search", tint = MaterialTheme.colorScheme.onSurface) }
+            IconButton({ c.startActivity(Intent().setClassName(c, "com.example.MainActivity").putExtra("com.example.OPEN_SETTINGS", true)) }) { Icon(Icons.Filled.Palette, "Look settings", tint = MaterialTheme.colorScheme.primary) }
             Box {
-                IconButton({ menu = true }) { Icon(Icons.Filled.MoreVert, "Menu", tint = Color(0xFF171827)) }
+                IconButton({ menu = true }) { Icon(Icons.Filled.MoreVert, "Menu", tint = MaterialTheme.colorScheme.onSurface) }
                 DropdownMenu(menu, { menu = false }) {
                     DropdownMenuItem(text = { Text("Look & feel settings") }, onClick = {
                         menu = false
@@ -115,7 +116,7 @@ fun Gallery() {
             Image(androidx.compose.ui.res.painterResource(R.drawable.d_logo), null,
                 Modifier.size(46.dp).clip(CircleShape))
             Column(Modifier.padding(start = 10.dp)) {
-                Text("MJ Gallery", color = Color(0xFF171827), fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                Text("MJ Gallery", color = MaterialTheme.colorScheme.onSurface, fontSize = 21.sp, fontWeight = FontWeight.Bold)
                 Text("Your memories, beautifully organised", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
             }
         }
@@ -127,7 +128,7 @@ fun Gallery() {
             listOf("Photos", "Albums", "Favorites").forEachIndexed { i, label ->
                 Box(Modifier.weight(1f).height(42.dp).clip(CircleShape).background(if (tab == i) accent else glass)
                     .border(edge, CircleShape).clickable { go(i) }, Alignment.Center) {
-                    Text(label, color = if (tab == i) Color.White else Color(0xFF686B7D), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text(label, color = if (tab == i) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -137,10 +138,10 @@ fun Gallery() {
             if (shown.isEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     Column(Modifier.fillMaxWidth().padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Outlined.PhotoLibrary, null, tint = Color(0xFF686B7D), modifier = Modifier.size(44.dp))
+                        Icon(Icons.Outlined.PhotoLibrary, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(44.dp))
                         Spacer(Modifier.height(10.dp))
-                        Text(if (device.isEmpty()) "No photos available" else "No matching photos", color = Color(0xFF171827), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                        Text("Allow photo access or refresh to load your device gallery.", color = Color(0xFF686B7D), fontSize = 12.sp)
+                        Text(if (device.isEmpty()) "No photos available" else "No matching photos", color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Allow photo access or refresh to load your device gallery.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                         Spacer(Modifier.height(10.dp))
                         Button(onClick = {
                             ask.launch(when {
@@ -180,18 +181,18 @@ fun Gallery() {
                         prefs.edit().putStringSet("favs", favs).apply()
                     }, modifier = Modifier.align(Alignment.TopEnd).padding(1.dp).size(34.dp)) {
                         Icon(if (key in favs) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder, "Toggle favorite",
-                            tint = Color(0xFF171827), modifier = Modifier.size(19.dp))
+                            tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(19.dp))
                     }
                 }
             }
         }
-        val navBg = Color(0xFFFFFFFF)
-        val on = Color(0xFF6256E8)
+        val navBg = MaterialTheme.colorScheme.surface
+        val on = MaterialTheme.colorScheme.primary
         Row(Modifier.fillMaxWidth().background(navBg).navigationBarsPadding().padding(vertical = 10.dp)) {
             val items: List<Pair<String, ImageVector>> = listOf("Photos" to Icons.Filled.Image, "Albums" to Icons.Outlined.PhotoAlbum,
                 "Favorites" to Icons.Filled.Favorite, "More" to Icons.Filled.MoreHoriz)
             items.forEachIndexed { i, (label, icon) ->
-                val tint = if (nav == i) on else Color(0xFF686B7D)
+                val tint = if (nav == i) on else MaterialTheme.colorScheme.onSurfaceVariant
                 Column(Modifier.weight(1f).clickable {
                     when (i) { 0 -> go(0); 1 -> go(1); 2 -> { go(2); nav = 2 }; else -> menu = true }
                 }, horizontalAlignment = Alignment.CenterHorizontally) {
