@@ -5,7 +5,14 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-git clone --depth 1 https://github.com/manibharathi1984/MJPlayer.git "$WORK/MJPlayer"
+if [[ -z "${MJPLAYER_TOKEN:-}" ]]; then
+  echo "::error::Missing MJPLAYER_TOKEN. Add a fine-grained GitHub token with Contents: Read access to manibharathi1984/MJPlayer as the MJPLAYER_TOKEN Actions secret in MJ-Hub."
+  exit 1
+fi
+
+# Use the Actions secret only for the private MJ Player repository.
+AUTH="$(printf 'x-access-token:%s' "$MJPLAYER_TOKEN" | base64 -w0)"
+git -c http.extraheader="AUTHORIZATION: basic $AUTH" clone --depth 1 https://github.com/manibharathi1984/MJPlayer.git "$WORK/MJPlayer"
 git clone --depth 1 https://github.com/manibharathi1984/FileManager.git "$WORK/FileManager"
 
 rm -rf "$ROOT/modules"
@@ -14,7 +21,6 @@ cp -a "$WORK/MJPlayer/app/." "$ROOT/modules/player/"
 cp -a "$WORK/FileManager/MJApp/app/." "$ROOT/modules/files/"
 cp -a "$WORK/FileManager/MJGallery/app/." "$ROOT/modules/gallery/"
 
-# Use the player project's Gradle wrapper and wrapper distribution.
 cp "$WORK/MJPlayer/gradlew" "$ROOT/gradlew"
 cp "$WORK/MJPlayer/gradlew.bat" "$ROOT/gradlew.bat"
 cp -a "$WORK/MJPlayer/gradle/." "$ROOT/gradle/"
@@ -30,7 +36,6 @@ for module in ("player", "files", "gallery"):
     m = tree.getroot()
     app = m.find("application")
     if app is not None:
-        # The single hub application owns the launcher and application class.
         for child in list(app):
             if child.tag == "activity":
                 for intent in list(child.findall("intent-filter")):
@@ -69,7 +74,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.datastore.preferences)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

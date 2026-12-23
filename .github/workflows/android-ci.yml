@@ -25,6 +25,8 @@ jobs:
           java-version: "17"
 
       - name: Prepare the three existing MJ apps as library modules
+        env:
+          MJPLAYER_TOKEN: ${{ secrets.MJPLAYER_TOKEN }}
         run: bash scripts/prepare-modules.sh
 
       - name: Set up Android SDK
