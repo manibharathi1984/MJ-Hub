@@ -155,7 +155,7 @@ fun Gallery() {
             }
             if (tab == 1 && album == null && all.isNotEmpty()) {
                 items(all.groupBy { it.album }.toList()) { (name, photos) ->
-                    Box(Modifier.aspectRatio(.96f).clip(tile).animateItemPlacement().clickable { album = name }) {
+                    Box(Modifier.aspectRatio(.96f).clip(tile).animateItem().clickable { album = name }) {
                         AsyncImage(photos[0].model, name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                         Text(
                             text = "$name (${photos.size})",
@@ -169,7 +169,7 @@ fun Gallery() {
                 }
             } else items(shown) { p ->
                 val key = p.model.toString()
-                Box(Modifier.aspectRatio(.96f).clip(tile).animateItemPlacement().combinedClickable(
+                Box(Modifier.aspectRatio(.96f).clip(tile).animateItem().combinedClickable(
                     onClick = { open = p.model },
                     onLongClick = {
                         favs = if (key in favs) favs - key else favs + key
