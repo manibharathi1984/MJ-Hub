@@ -89,7 +89,7 @@ fun Gallery() {
     }
     val accent = MaterialTheme.colorScheme.primary
     val bg = listOf(MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.background)
-    val glass = MaterialTheme.colorScheme.surface
+    val glass = MaterialTheme.colorScheme.surfaceVariant
     val edge = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     fun go(t: Int) { tab = t; album = null; nav = if (t == 1) 1 else 0 }
 
@@ -186,7 +186,7 @@ fun Gallery() {
                 }
             }
         }
-        val navBg = MaterialTheme.colorScheme.surface
+        val navBg = MaterialTheme.colorScheme.surfaceVariant
         val on = MaterialTheme.colorScheme.primary
         Row(Modifier.fillMaxWidth().background(navBg).navigationBarsPadding().padding(vertical = 10.dp)) {
             val items: List<Pair<String, ImageVector>> = listOf("Photos" to Icons.Filled.Image, "Albums" to Icons.Outlined.PhotoAlbum,
