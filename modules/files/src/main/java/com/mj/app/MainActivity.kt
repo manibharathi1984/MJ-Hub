@@ -3,6 +3,7 @@ import android.Manifest
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Intent
+import android.content.ComponentName
 import android.net.Uri
 import android.os.Build
 import android.os.StatFs
@@ -15,6 +16,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.IntentSenderRequest
 import androidx.compose.foundation.*
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -37,9 +39,10 @@ import androidx.compose.ui.unit.sp
 import androidx.documentfile.provider.DocumentFile
 import java.text.DateFormat
 import java.util.Date
+import com.example.ui.theme.MJSharedLookTheme
 private data class Entry(val name:String,val uri:Uri,val mime:String?,val size:Long,val modified:Long)
 private enum class Page(val label:String){HOME("Home"),ALL("All files"),IMAGE("Images"),VIDEO("Videos"),AUDIO("Audio"),DOCS("Documents"),FOLDER("Folder")}
-class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{MaterialTheme(colorScheme=lightColorScheme(primary=Color(0xFF6256E8),background=Color(0xFFF5F6FA),surface=Color.White,onSurface=Color(0xFF171827))){FileManager()}}}}
+class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent { MJSharedLookTheme { FileManager() } }}}
 @Composable private fun FileManager(){
  val c=androidx.compose.ui.platform.LocalContext.current
  var page by remember{mutableStateOf(Page.HOME)}
@@ -86,18 +89,18 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  LaunchedEffect(Unit){refresh()}
  val shown=entries.filter{e->val m=e.mime.orEmpty();(when(page){Page.IMAGE->m.startsWith("image/");Page.VIDEO->m.startsWith("video/");Page.AUDIO->m.startsWith("audio/");Page.DOCS->m.startsWith("application/")||m.startsWith("text/");else->true})&&e.name.contains(query,true)}
  val folderItems=stack.lastOrNull()?.listFiles()?.sortedWith(compareByDescending<DocumentFile>{it.isDirectory}.thenBy{it.name?.lowercase()})?.filter{it.name.orEmpty().contains(query,true)}.orEmpty()
- Scaffold(containerColor=Color(0xFFF5F6FA),topBar={
+ Scaffold(containerColor=MaterialTheme.colorScheme.background,topBar={
   Column(Modifier.fillMaxWidth().background(Color(0xFFF5F6FA)).statusBarsPadding()){
    Row(Modifier.fillMaxWidth().height(58.dp).padding(horizontal=10.dp),verticalAlignment=Alignment.CenterVertically){
-    if(page!=Page.HOME)IconButton(onClick={if(page==Page.FOLDER&&stack.size>1)stack.removeAt(stack.lastIndex)else page=Page.HOME}){Icon(Icons.Default.ArrowBack,"Back",tint=Color(0xFF171827))} else Icon(Icons.Default.FolderSpecial,null,tint=Color(0xFF6256E8),modifier=Modifier.size(30.dp))
-    Column(Modifier.weight(1f).padding(start=8.dp)){Text("MJ Files",color=Color(0xFF171827),fontSize=21.sp,fontWeight=FontWeight.Bold);Text(page.label,color=Color(0xFF686B7D),fontSize=12.sp)}
+    if(page!=Page.HOME)IconButton(onClick={if(page==Page.FOLDER&&stack.size>1)stack.removeAt(stack.lastIndex)else page=Page.HOME}){Icon(Icons.Default.ArrowBack,"Back",tint=MaterialTheme.colorScheme.onSurface)} else Icon(Icons.Default.FolderSpecial,null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(30.dp))
+    Column(Modifier.weight(1f).padding(start=8.dp)){Text("MJ Files",color=Color(0xFF171827),fontSize=21.sp,fontWeight=FontWeight.Bold);Text(page.label,color=MaterialTheme.colorScheme.onSurfaceVariant,fontSize=12.sp)}
     IconButton(onClick={searchOpen=!searchOpen;query=""}){Icon(Icons.Default.Search,"Search",tint=Color(0xFF171827))}
     IconButton(onClick={refresh()}){Icon(Icons.Default.Refresh,"Refresh",tint=Color(0xFF171827))}
     IconButton(onClick={picker.launch(folderUri)}){Icon(Icons.Default.FolderOpen,"Choose folder",tint=Color(0xFF171827))}
    }
    if(searchOpen)OutlinedTextField(query,{query=it},Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=5.dp),placeholder={Text("Search files")},singleLine=true)
   }
- },bottomBar={NavigationBar(containerColor=Color.White){listOf(Page.HOME,Page.ALL,Page.IMAGE,Page.VIDEO,Page.AUDIO).forEach{p->NavigationBarItem(selected=page==p,onClick={page=p;query=""},icon={Icon(when(p){Page.HOME->Icons.Default.Home;Page.ALL->Icons.Default.Folder;Page.IMAGE->Icons.Default.Image;Page.VIDEO->Icons.Default.VideoLibrary;else->Icons.Default.MusicNote},p.label)},label={Text(p.label,maxLines=1)})}}},floatingActionButton={FloatingActionButton(onClick={picker.launch(folderUri)},containerColor=Color(0xFF6256E8)){Icon(Icons.Default.CreateNewFolder,"Choose folder",tint=Color(0xFF171827))}}){pad->
+ },bottomBar={NavigationBar(containerColor=MaterialTheme.colorScheme.surface){listOf(Page.HOME,Page.ALL,Page.IMAGE,Page.VIDEO,Page.AUDIO).forEach{p->NavigationBarItem(selected=page==p,onClick={page=p;query=""},icon={Icon(when(p){Page.HOME->Icons.Default.Home;Page.ALL->Icons.Default.Folder;Page.IMAGE->Icons.Default.Image;Page.VIDEO->Icons.Default.VideoLibrary;else->Icons.Default.MusicNote},p.label)},label={Text(p.label,maxLines=1)})}}},floatingActionButton={FloatingActionButton(onClick={picker.launch(folderUri)},containerColor=Color(0xFF6256E8)){Icon(Icons.Default.CreateNewFolder,"Choose folder",tint=Color(0xFF171827))}}){pad->
   Column(Modifier.fillMaxSize().padding(pad).padding(horizontal=16.dp)){
    when(page){
     Page.HOME->{
@@ -105,7 +108,7 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
      Box(Modifier.fillMaxWidth().height(108.dp)){
       Image(painterResource(R.drawable.flower),null,Modifier.align(Alignment.CenterEnd).size(108.dp,108.dp).alpha(.55f),contentScale=ContentScale.Crop)
       Row(Modifier.align(Alignment.CenterStart),verticalAlignment=Alignment.CenterVertically){
-       Icon(Icons.Default.Folder,null,tint=Color(0xFF0A62F0),modifier=Modifier.size(48.dp))
+       Icon(Icons.Default.Folder,null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(48.dp))
        Spacer(Modifier.width(12.dp))
        Column{Text("MJ Files",color=Color(0xFF171827),fontSize=22.sp,fontWeight=FontWeight.Bold);Text("Manage your files easily",color=Color(0xFF686B7D),fontSize=13.sp)}
       }
@@ -170,4 +173,4 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
   }
  }
 }
-@Composable private fun Empty(title:String,sub:String){Column(Modifier.fillMaxWidth().padding(top=54.dp),horizontalAlignment=Alignment.CenterHorizontally){Icon(Icons.Default.FolderOff,null,tint=Color(0xFF9295A5),modifier=Modifier.size(48.dp));Spacer(Modifier.height(12.dp));Text(title,color=Color(0xFF171827),fontWeight=FontWeight.SemiBold,fontSize=17.sp);Text(sub,color=Color(0xFF686B7D),fontSize=13.sp)}}
+@Composable private fun Empty(title:String,sub:String){Column(Modifier.fillMaxWidth().padding(top=54.dp),horizontalAlignment=Alignment.CenterHorizontally){Icon(Icons.Default.FolderOff,null,tint=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.size(48.dp));Spacer(Modifier.height(12.dp));Text(title,color=Color(0xFF171827),fontWeight=FontWeight.SemiBold,fontSize=17.sp);Text(sub,color=Color(0xFF686B7D),fontSize=13.sp)}}
