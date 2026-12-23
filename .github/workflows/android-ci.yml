@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - integration/mj-player-files-gallery
   workflow_dispatch:
 
 permissions:
@@ -12,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build MJ Hub Debug APK
+    name: Build MJ Hub Release APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout MJ Hub
@@ -42,16 +41,16 @@ jobs:
         with:
           packages: platform-tools platforms;android-36
 
-      - name: Build one combined debug APK
-        run: ./gradlew --no-daemon :app:assembleDebug
+      - name: Build one combined release APK
+        run: ./gradlew --no-daemon :app:assembleRelease
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk MJHub.apk
+        run: cp app/build/outputs/apk/release/app-release-unsigned.apk MJHub-Release-Unsigned.apk
 
-      - name: Upload MJ Hub APK
+      - name: Upload MJ Hub release APK
         uses: actions/upload-artifact@v4
         with:
-          name: MJHub-Debug-APK
-          path: MJHub.apk
+          name: MJHub-Release-APK
+          path: MJHub-Release-Unsigned.apk
           if-no-files-found: error
           retention-days: 14
