@@ -16,13 +16,18 @@ import com.example.data.settings.SettingsManager
 import com.example.data.settings.ThemeMode
 import com.example.ui.components.AppBackdrop
 
+enum class MJSharedLookSurface { HOME, LISTS, SETTINGS }
+
 /**
  * Shared visual system for MJ Hub, MJ Files and MJ Gallery.
  * It deliberately reads the same DataStore used by MJ Player so the Look settings
  * are global and there is only one place to edit them.
  */
 @Composable
-fun MJSharedLookTheme(content: @Composable () -> Unit) {
+fun MJSharedLookTheme(
+    surface: MJSharedLookSurface = MJSharedLookSurface.LISTS,
+    content: @Composable () -> Unit
+) {
     val context = LocalContext.current
     val manager = remember { SettingsManager(context.applicationContext) }
     val backdropStore = remember { BackdropStore.get(context.applicationContext) }
@@ -51,6 +56,11 @@ fun MJSharedLookTheme(content: @Composable () -> Unit) {
         AccentMode.SYSTEM, AccentMode.DYNAMIC_COVER -> EmberAccent
     }
     val activeAccent = if (glassEnabled) glassColor else accent
+    val showBackdrop = when (surface) {
+        MJSharedLookSurface.HOME -> backdrop.showHome
+        MJSharedLookSurface.LISTS -> backdrop.showLists
+        MJSharedLookSurface.SETTINGS -> backdrop.showMore
+    }
 
     MJPlayerTheme(
         accentColor = activeAccent,
@@ -65,7 +75,7 @@ fun MJSharedLookTheme(content: @Composable () -> Unit) {
             GlassBackground(color = glassColor, enabled = glassEnabled) {
                 AppBackdrop(
                     settings = backdrop,
-                    visible = backdrop.imagePath != null,
+                    visible = backdrop.imagePath != null && showBackdrop,
                     modifier = Modifier.fillMaxSize()
                 )
                 content()
