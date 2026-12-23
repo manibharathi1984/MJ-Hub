@@ -14,4 +14,4 @@ After import, builds use the checked-in module sources. No personal access token
 
 ## Build output
 
-Debug APK only: `app/build/outputs/apk/debug/app-debug.apk` (CI artifact: `MJHub.apk`).
+Debug APK only: `app/build/outputs/apk/debug/app-debug.apk` (CI artifact: `MJHub.apk`). The CI build targets Android API 36.
