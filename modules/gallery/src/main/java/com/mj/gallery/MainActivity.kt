@@ -155,8 +155,14 @@ fun Gallery() {
                 items(all.groupBy { it.album }.toList()) { (name, photos) ->
                     Box(Modifier.aspectRatio(.96f).clip(tile).clickable { album = name }) {
                         AsyncImage(photos[0].model, name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                        Text("$name (${photos.size})", Modifier.align(Alignment.BottomStart).fillMaxWidth()
-                            .background(Color.Black.copy(alpha = .45f)).padding(5.dp), Color(0xFF171827), 11.sp, maxLines = 1)
+                        Text(
+                            text = "$name (${photos.size})",
+                            modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth()
+                                .background(Color.Black.copy(alpha = .45f)).padding(5.dp),
+                            color = Color.White,
+                            fontSize = 11.sp,
+                            maxLines = 1
+                        )
                     }
                 }
             } else items(shown) { p ->
