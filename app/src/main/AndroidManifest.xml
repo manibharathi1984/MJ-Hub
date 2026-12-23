@@ -4,6 +4,8 @@
         android:name="com.example.MJPlayerApplication"
         android:allowBackup="true"
         android:label="MJ Hub"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
         <activity
