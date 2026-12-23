@@ -5,14 +5,15 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-if [[ -z "${MJPLAYER_TOKEN:-}" ]]; then
-  echo "::error::Missing MJPLAYER_TOKEN. Add a fine-grained GitHub token with Contents: Read access to manibharathi1984/MJPlayer as the MJPLAYER_TOKEN Actions secret in MJ-Hub."
-  exit 1
+# Once imported, the app sources live in this repository and builds need no source-repo token.
+if [[ -d "$ROOT/modules/player/src/main" && -d "$ROOT/modules/files/src/main" && -d "$ROOT/modules/gallery/src/main" && -x "$ROOT/gradlew" ]]; then
+  echo "MJ app modules are already vendored in MJ-Hub; no external source checkout needed."
+  exit 0
 fi
 
-# Use the Actions secret only for the private MJ Player repository.
-AUTH="$(printf 'x-access-token:%s' "$MJPLAYER_TOKEN" | base64 -w0)"
-git -c http.extraheader="AUTHORIZATION: basic $AUTH" clone --depth 1 https://github.com/manibharathi1984/MJPlayer.git "$WORK/MJPlayer"
+
+# MJPlayer and FileManager are public source repositories. No PAT or repository secret is required.
+git clone --depth 1 https://github.com/manibharathi1984/MJPlayer.git "$WORK/MJPlayer"
 git clone --depth 1 https://github.com/manibharathi1984/FileManager.git "$WORK/FileManager"
 
 rm -rf "$ROOT/modules"
