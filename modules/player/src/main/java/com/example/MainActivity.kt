@@ -447,7 +447,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     // Keep the app in one stable composition position while changing colourways.
                     com.example.ui.theme.GlassBackground(color = glassColor, enabled = glassEnabled) {
-                        MJPlayerApp(viewModel = viewModel)
+                        MJPlayerApp(viewModel = viewModel, openLookSettingsRequested = openLookSettingsRequested)
                     }
                 }
             }
@@ -456,7 +456,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MJPlayerApp(viewModel: MainViewModel) {
+fun MJPlayerApp(viewModel: MainViewModel, openLookSettingsRequested: Boolean = false) {
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val currentScreen by viewModel.currentScreen.collectAsState()
     val backdropContext = androidx.compose.ui.platform.LocalContext.current
