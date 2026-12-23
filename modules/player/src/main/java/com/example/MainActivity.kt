@@ -447,7 +447,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     // Keep the app in one stable composition position while changing colourways.
                     com.example.ui.theme.GlassBackground(color = glassColor, enabled = glassEnabled) {
-                        MJPlayerApp(viewModel = viewModel, openLookSettingsRequested = openLookSettingsRequested)
+                        MJPlayerApp(viewModel = viewModel, openLookSettingsRequested = openLookSettingsRequested, onCloseLookSettings = { finish() })
                     }
                 }
             }
@@ -456,7 +456,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MJPlayerApp(viewModel: MainViewModel, openLookSettingsRequested: Boolean = false) {
+fun MJPlayerApp(viewModel: MainViewModel, openLookSettingsRequested: Boolean = false, onCloseLookSettings: () -> Unit = {}) {
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val currentScreen by viewModel.currentScreen.collectAsState()
     val backdropContext = androidx.compose.ui.platform.LocalContext.current
@@ -601,7 +601,7 @@ fun MJPlayerApp(viewModel: MainViewModel, openLookSettingsRequested: Boolean = f
                         CollectionScreen(viewModel, CollectionKind.HISTORY, "Recently played",
                             historyTracks, onBack = { viewModel.navigateTo(Screen.HOME) })
                     }
-                    Screen.SETTINGS, Screen.ABOUT -> SettingsScreen(viewModel, onBack = { if (openLookSettingsRequested) finish() else viewModel.navigateTo(Screen.HOME) }, initialTabIndex = if (openLookSettingsRequested) 2 else 0)
+                    Screen.SETTINGS, Screen.ABOUT -> SettingsScreen(viewModel, onBack = { if (openLookSettingsRequested) onCloseLookSettings() else viewModel.navigateTo(Screen.HOME) }, initialTabIndex = if (openLookSettingsRequested) 2 else 0)
                 }
             }
 
