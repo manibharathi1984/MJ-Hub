@@ -100,7 +100,8 @@ import com.example.viewmodel.MainViewModel
 fun SettingsScreen(
     viewModel: MainViewModel,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    initialTabIndex: Int = 0
 ) {
     val settings by viewModel.settings.collectAsState()
     val backdropContext = LocalContext.current
@@ -114,7 +115,7 @@ fun SettingsScreen(
     }
     val tabs = SettingsTab.entries
     // Saved, so rotating the phone keeps the tab.
-    val pager = rememberPagerState { tabs.size }
+    val pager = rememberPagerState(initialPage = initialTabIndex.coerceIn(0, tabs.lastIndex)) { tabs.size }
     val scope = rememberCoroutineScope()
 
     Column(
