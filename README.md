@@ -1,16 +1,17 @@
 # MJ Hub
 
-MJ Hub combines the existing **MJ Player**, **MJ Files**, and **MJ Gallery** Android applications into one installable application.
+MJ Hub combines **MJ Player**, **MJ Files**, and **MJ Gallery** into one installable Android application.
 
-## Build
+## Source modules
 
-The Android CI workflow checks out the three source projects, packages each as an Android library, and builds the single MJ Hub debug APK. The original app source trees are pulled directly from:
+The three Android app source trees are vendored in this repository:
 
-- https://github.com/manibharathi1984/MJPlayer
-- https://github.com/manibharathi1984/FileManager (MJApp and MJGallery)
+- `modules/player` — imported from [MJPlayer](https://github.com/manibharathi1984/MJPlayer)
+- `modules/files` — imported from `FileManager/MJApp`
+- `modules/gallery` — imported from `FileManager/MJGallery`
 
-Only the hub shell is new; the three feature implementations remain sourced from their existing projects.
+After import, builds use the checked-in module sources. No personal access token or external source-repository checkout is required.
 
-## Output
+## Build output
 
-`app/build/outputs/apk/debug/app-debug.apk` (renamed to `MJHub.apk` in CI).
+Debug APK only: `app/build/outputs/apk/debug/app-debug.apk` (CI artifact: `MJHub.apk`).
