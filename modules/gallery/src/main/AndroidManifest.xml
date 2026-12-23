@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:ns0="http://schemas.android.com/apk/res/android">
+ <uses-permission ns0:name="android.permission.READ_MEDIA_IMAGES" /><uses-permission ns0:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" /><uses-permission ns0:name="android.permission.READ_EXTERNAL_STORAGE" ns0:maxSdkVersion="32" />
+ <application>
+  <activity ns0:name=".MainActivity" ns0:exported="true">
+   <intent-filter><action ns0:name="android.intent.action.VIEW" /><category ns0:name="android.intent.category.DEFAULT" /><category ns0:name="android.intent.category.BROWSABLE" /><data ns0:mimeType="image/*" /></intent-filter>
+  </activity>
+ </application>
+</manifest>

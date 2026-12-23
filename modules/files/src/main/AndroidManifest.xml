@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:ns0="http://schemas.android.com/apk/res/android">
+ <uses-permission ns0:name="android.permission.READ_MEDIA_IMAGES" /><uses-permission ns0:name="android.permission.READ_MEDIA_VIDEO" /><uses-permission ns0:name="android.permission.READ_MEDIA_AUDIO" /><uses-permission ns0:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" /><uses-permission ns0:name="android.permission.READ_EXTERNAL_STORAGE" ns0:maxSdkVersion="32" />
+ <application>
+  <activity ns0:name=".MainActivity" ns0:exported="true" />
+ </application>
+</manifest>
