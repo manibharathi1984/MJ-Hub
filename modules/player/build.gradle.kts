@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "com.example"
     compileSdk = 36
-    defaultConfig { minSdk = 24; targetSdk = 36 }
+    defaultConfig { minSdk = 24 }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
