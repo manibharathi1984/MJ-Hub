@@ -123,7 +123,8 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.getBooleanExtra("com.example.OPEN_SETTINGS", false)) viewModel.navigateTo(Screen.SETTINGS)
+        openLookSettingsRequested = intent.getBooleanExtra("com.example.OPEN_SETTINGS", false)
+        if (openLookSettingsRequested) viewModel.navigateTo(Screen.SETTINGS)
         handleIncomingMedia(intent)
     }
     private val mediaPermissionLauncher = registerForActivityResult(
@@ -136,6 +137,7 @@ class MainActivity : ComponentActivity() {
     private var wasInPictureInPicture = false
     private var videoFullscreenActive = false
     private var videoUnderNotchActive = true
+    private var openLookSettingsRequested = false
 
     fun restoreVideoBrightness(uri: String) {
         lifecycleScope.launch {
@@ -401,7 +403,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (intent.getBooleanExtra("com.example.OPEN_SETTINGS", false)) viewModel.navigateTo(Screen.SETTINGS)
+        openLookSettingsRequested = intent.getBooleanExtra("com.example.OPEN_SETTINGS", false)
+        if (openLookSettingsRequested) viewModel.navigateTo(Screen.SETTINGS)
         val mediaPermissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             arrayOf(Manifest.permission.READ_MEDIA_AUDIO, Manifest.permission.READ_MEDIA_VIDEO)
         } else {
@@ -598,7 +601,7 @@ fun MJPlayerApp(viewModel: MainViewModel) {
                         CollectionScreen(viewModel, CollectionKind.HISTORY, "Recently played",
                             historyTracks, onBack = { viewModel.navigateTo(Screen.HOME) })
                     }
-                    Screen.SETTINGS, Screen.ABOUT -> SettingsScreen(viewModel, onBack = { viewModel.navigateTo(Screen.HOME) })
+                    Screen.SETTINGS, Screen.ABOUT -> SettingsScreen(viewModel, onBack = { viewModel.navigateTo(Screen.HOME) }, initialTabIndex = if (openLookSettingsRequested) 2 else 0)
                 }
             }
 
