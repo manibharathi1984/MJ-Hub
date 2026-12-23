@@ -123,6 +123,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (intent.getBooleanExtra("com.example.OPEN_SETTINGS", false)) viewModel.navigateTo(Screen.SETTINGS)
         handleIncomingMedia(intent)
     }
     private val mediaPermissionLauncher = registerForActivityResult(
@@ -400,6 +401,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (intent.getBooleanExtra("com.example.OPEN_SETTINGS", false)) viewModel.navigateTo(Screen.SETTINGS)
         val mediaPermissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             arrayOf(Manifest.permission.READ_MEDIA_AUDIO, Manifest.permission.READ_MEDIA_VIDEO)
         } else {
