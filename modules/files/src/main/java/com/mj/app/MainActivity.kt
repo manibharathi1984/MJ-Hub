@@ -123,8 +123,9 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
       val percent=if(total>0)(used*100/total).toInt()else 0
       Surface(onClick={page=Page.ALL},color=MaterialTheme.colorScheme.surfaceVariant,shape=RoundedCornerShape(22.dp),modifier=Modifier.fillMaxWidth().height(112.dp)){
        Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically){
+        val storageAccent = MaterialTheme.colorScheme.primary
         Box(Modifier.size(78.dp),Alignment.Center){
-         Canvas(Modifier.fillMaxSize().padding(5.dp)){drawCircle(MaterialTheme.colorScheme.primary.copy(.18f),style=Stroke(8.dp.toPx()));drawArc(MaterialTheme.colorScheme.primary,-90f,percent*3.6f,false,style=Stroke(8.dp.toPx(),cap=androidx.compose.ui.graphics.StrokeCap.Round))}
+         Canvas(Modifier.fillMaxSize().padding(5.dp)){drawCircle(storageAccent.copy(.18f),style=Stroke(8.dp.toPx()));drawArc(storageAccent,-90f,percent*3.6f,false,style=Stroke(8.dp.toPx(),cap=androidx.compose.ui.graphics.StrokeCap.Round))}
          Text(percent.toString()+"%",color=MaterialTheme.colorScheme.onSurface,fontSize=19.sp,fontWeight=FontWeight.Bold)
         }
         Spacer(Modifier.width(18.dp))
