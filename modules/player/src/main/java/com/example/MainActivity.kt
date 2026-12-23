@@ -601,7 +601,7 @@ fun MJPlayerApp(viewModel: MainViewModel) {
                         CollectionScreen(viewModel, CollectionKind.HISTORY, "Recently played",
                             historyTracks, onBack = { viewModel.navigateTo(Screen.HOME) })
                     }
-                    Screen.SETTINGS, Screen.ABOUT -> SettingsScreen(viewModel, onBack = { viewModel.navigateTo(Screen.HOME) }, initialTabIndex = if (openLookSettingsRequested) 2 else 0)
+                    Screen.SETTINGS, Screen.ABOUT -> SettingsScreen(viewModel, onBack = { if (openLookSettingsRequested) finish() else viewModel.navigateTo(Screen.HOME) }, initialTabIndex = if (openLookSettingsRequested) 2 else 0)
                 }
             }
 
