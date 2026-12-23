@@ -31,6 +31,7 @@ python3 - "$ROOT" <<'PY'
 import pathlib, sys, xml.etree.ElementTree as ET
 root = pathlib.Path(sys.argv[1])
 A = "{http://schemas.android.com/apk/res/android}"
+ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
 for module in ("player", "files", "gallery"):
     manifest = root / "modules" / module / "src/main/AndroidManifest.xml"
     tree = ET.parse(manifest)
